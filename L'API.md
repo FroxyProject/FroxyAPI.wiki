@@ -37,5 +37,6 @@ Liste des langues supportées:
 Pour ajouter une langue, vous devez créer un dossier contenant les langues.
 1. Créez un dossier "lang"
 2. Créez un fichier dont le nom sera le nom de la langue suivit de ".lang". Example de fichier: fr_FR.lang
+3. N'importe où dans votre plugin, appelez la méthode "API.register" avec comme paramètre dossier lang ([Exemple](https://gist.github.com/0ddlyoko/987724c7d880b3f5123a058a72e83898))
 
 # Commande
