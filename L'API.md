@@ -42,6 +42,14 @@ Pour ajouter une langue, vous devez créer un dossier contenant les langues.
 - Vous pouvez créer des valeurs qui changeront au fil du programme en mettant "{}" (sans les doubles guillemets) dans le message ([Exemple](https://gist.github.com/0ddlyoko/f786d388fded1c0fd043ffd469254b84)). Dans ce cas, le "{}" sera remplacé par une valeur lors de l'execution.
 - L'API supporte les codes couleurs ! Vous devez juste entrer le code couleur (§ et pas &) ([Exemple](https://gist.github.com/0ddlyoko/f786d388fded1c0fd043ffd469254b84))
 
+Pour utiliser une langue, c'est assez simple.
+1. Importez de manière statique les méthodes `Froxy.$ et Froxy.$_`
+2. Vous pouvez dès lors utiliser les méthodes `$(String)`, `$(String, String...)`, `$(String, Languages)`, `$(String, Languages, String...)`, `$_(String, Language)`, `$_(String, Language, String...)`.
+    1. La méthode `$(String)` retourne le message traduit en la langue par défaut.
+    2. La méthode `$(String, String...)` retourne le message traduit en la langue par défaut puis rajoutera les paramètres passés.
+    3. La méthode `$(String, Language)` retourne le message traduit en la langue passée en paramètre. Si le message n'a pas été trouvé, cette méthode retournera le message traduit en la langue par défaut.
+    4. La méthode `$(String, Language, String...)` retourne le message traduit en la langue passée en paramètre puis rajoutera les paramètres passés. Si le message n'a pas été trouvé, cette méthode retournera le message traduit en la langue par défaut puis rajoutera les paramètres passés.
+
 # Commande
 Une manière plus simple de créer et d'utiliser les commandes par rapport à Spigot.
 1. Votre classe de commande devra implémenter l'interface "Command".
