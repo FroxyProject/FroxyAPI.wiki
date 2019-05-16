@@ -37,8 +37,18 @@ Liste des langues supportées:
 Pour ajouter une langue, vous devez créer un dossier contenant les langues.
 1. Créez un dossier "lang"
 2. Créez un fichier dans le dossier lang dont le nom sera le nom de la langue suivit de ".lang". Example de fichier: fr_FR.lang
-3. N'importe où dans votre plugin, appelez la méthode "Froxy.register" avec comme paramètre le dossier lang ([Exemple](https://gist.github.com/0ddlyoko/987724c7d880b3f5123a058a72e83898))
+3. N'importe où dans votre plugin, appelez la méthode `Froxy.register(File)` avec comme paramètre le dossier lang ([Exemple](https://gist.github.com/0ddlyoko/987724c7d880b3f5123a058a72e83898))
 - Le format des fichiers de langues est "key : message". ([Exemple](https://gist.github.com/0ddlyoko/f786d388fded1c0fd043ffd469254b84))
 - Vous pouvez créer des valeurs qui changeront au fil du programme en mettant "{}" (sans les doubles guillemets) dans le message ([Exemple](https://gist.github.com/0ddlyoko/f786d388fded1c0fd043ffd469254b84)). Dans ce cas, le "{}" sera remplacé par une valeur lors de l'execution.
+- L'API supporte les codes couleurs ! Vous devez juste entrer le code couleur (§ et pas &) ([Exemple](https://gist.github.com/0ddlyoko/f786d388fded1c0fd043ffd469254b84))
 
 # Commande
+Une manière plus simple de créer et d'utiliser les commandes par rapport à Spigot.
+1. Votre classe de commande devra implémenter l'interface "Command".
+    1. ([Exemple](https://gist.github.com/0ddlyoko/429fb3aabc7c161825268ac40fb5a9d3))
+    2. La méthode `getCommand()` doit retourner la commande principale. Dans l'exemple, c'est _hello_ (/hello)
+    3. La méthode `getAliases()` doit retourner une liste d'alias, ou null s'il n'y en a pas.
+    4. La méthode `getPermission()` doit retourner la permission requise par le joueur pour pouvoir executer la commande. Peut être null. Si le joueur n'a pas la permission, la méthode `noPermission(player)` est appelée.
+    5. La méthode `execute(String, Player, String[])` correspond à l'execution de la commande. Le 1er argument est la commande entrée, le 2ème est le joueur et le 3eme correspond aux arguments entrés. Dans l'exemple, si on entre _/hello_ ou _/hi_, la commande nous affiche _world_.
+2. Seul les commandes entrées par les joueurs fonctionnent. Pour executer une commande via un command block ou depuis la console, il faudra passer par Spigot.
+3. Pour enregistrer la commande, il faut appeler la méthode `Froxy.registerCommand(Command)` ([Exemple](https://gist.github.com/0ddlyoko/73705b0ff774a65e925d77e42bbb671c))
