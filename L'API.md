@@ -54,6 +54,8 @@ Pour utiliser une langue, c'est assez simple.
     7. ([Exemple](https://gist.github.com/0ddlyoko/1c456efae575369bf5ca61e205970f11))
 
 # Commande
+* Depuis: 1.0
+
 Une manière plus simple de créer et d'utiliser les commandes par rapport à Spigot.
 1. Votre classe de commande devra implémenter l'interface "Command".
     1. ([Exemple](https://gist.github.com/0ddlyoko/429fb3aabc7c161825268ac40fb5a9d3))
