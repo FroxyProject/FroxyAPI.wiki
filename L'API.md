@@ -49,6 +49,8 @@ Pour utiliser une langue, c'est assez simple.
     2. La méthode `$(String, String...)` retourne le message traduit en la langue par défaut puis rajoutera les paramètres passés.
     3. La méthode `$(String, Language)` retourne le message traduit en la langue passée en paramètre. Si le message n'a pas été trouvé, cette méthode retournera le message traduit en la langue par défaut.
     4. La méthode `$(String, Language, String...)` retourne le message traduit en la langue passée en paramètre puis rajoutera les paramètres passés. Si le message n'a pas été trouvé, cette méthode retournera le message traduit en la langue par défaut puis rajoutera les paramètres passés.
+    5. La méthode `$_(String, Language)` retourne le message traduit en la langue passée en paramètre.
+    6. La méthode `$_(String, Language, String...)` retourne le message traduit en la langue passée en paramètre puis rajoutera les paramètres passés.
 
 # Commande
 Une manière plus simple de créer et d'utiliser les commandes par rapport à Spigot.
