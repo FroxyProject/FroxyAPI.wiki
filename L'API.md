@@ -38,5 +38,7 @@ Pour ajouter une langue, vous devez créer un dossier contenant les langues.
 1. Créez un dossier "lang"
 2. Créez un fichier dans le dossier lang dont le nom sera le nom de la langue suivit de ".lang". Example de fichier: fr_FR.lang
 3. N'importe où dans votre plugin, appelez la méthode "Froxy.register" avec comme paramètre le dossier lang ([Exemple](https://gist.github.com/0ddlyoko/987724c7d880b3f5123a058a72e83898))
+- Le format des fichiers de langues est "key : message". ([Exemple](https://gist.github.com/0ddlyoko/f786d388fded1c0fd043ffd469254b84))
+- Vous pouvez créer des valeurs qui changeront au fil du programme en mettant "{}" (sans les doubles guillemets) dans le message ([Exemple](https://gist.github.com/0ddlyoko/f786d388fded1c0fd043ffd469254b84)). Dans ce cas, le "{}" sera remplacé par une valeur lors de l'execution.
 
 # Commande
