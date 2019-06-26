@@ -81,4 +81,32 @@ La gestion des inventaires est un peu spéciale. En effet, une interface spécia
     4. La méthode `init(Inventory)` correspond à l'initialisation de l'inventaire. Cette méthode servira à initialiser les items dans le but d'avoir un inventaire de base.
     5. La méthode `update(Inventory)` correspond à la mise à jour de l'inventaire. Cette méthode est automatiquement appelée tous les ticks.
 2. Une fois fait, enregistrer cet inventaire dans une variable ([Exemple](https://gist.github.com/0ddlyoko/48b71c087999daca09438eb9780aedb7))
-3. Pour ouvrir cet inventaire à un joueur, appelez la méthode `Froxy.openInventory(testInventory, player);` (Dans cet [Exemple](https://gist.github.com/0ddlyoko/84965b1e3a9799c1ae49ca9f98391547), l'inventaire est ouvert une fois que le joueur entre la commande _/test_ ou _/tests_)
+3. Pour qu'un joueur puisse ouvrir cet inventaire, appelez la méthode `Froxy.openInventory(InventoryProvider, Player);` (Dans cet [Exemple](https://gist.github.com/0ddlyoko/84965b1e3a9799c1ae49ca9f98391547), l'inventaire est ouvert une fois que le joueur entre la commande _/test_ ou _/tests_)
+
+## La classe **Inventaire**
+La méthode `Froxy.openInventory(InventoryProvider, Player)` retourne un objet de type `Inventory`. **Il est conseillé de ne pas l'utiliser, sauf dans _certains_ cas.**
+
+Il est conseillé d'utiliser cette classe dans la classe implémentant l'`InventoryProvider`:
+* Pour récupérer le joueur correspondant: `inv.getPlayer()`
+* Pour récupérer l'`InventoryProvider`: `inv.getInventoryProvider()`
+* Pour récupérer le nombre de ligne de l'inventaire: `inv.getRows()`
+* Pour mettre un item dans l'inventaire: `inv.set(col, row, item)` ou `inv.set(pos, item)`
+    * Le `col` signifie le numéro de colonne où sera l'item. La 1ère colonne sera le numéro 1.
+    * Le `row` signifie le numéro de ligne où sera l'item. La 1ère sera le numéro 1.
+    * Le `pos` signifie la position de l'item dans l'inventaire. La 1ère case est la position 0, la dernière de la première ligne est la 8 et la 1ère case de la deuxième ligne est le 9.
+* Pour remplir l'inventaire: `inv.fill(item)`
+* Pour créer un rectangle: `inv.rectangle(row, col, width, height, item)` ou `inv.rectangle(pos, width, height, item)`
+    * Le `col` signifie le numéro de colonne où sera l'item. La 1ère colonne sera le numéro 1.
+    * Le `row` signifie le numéro de ligne où sera l'item. La 1ère sera le numéro 1.
+    * Le `pos` signifie la position de l'item dans l'inventaire. La 1ère case est la position 0, la dernière de la première ligne est la 8 et la 1ère case de la deuxième ligne est le 9.
+    * Le width est la largeur du rectangle
+    * Le height est la hauteur du rectangle
+* Pour créer un rectangle et remplir l'intérieur: `inv.fillRectangle(row, col, width, height, item)` ou `inv.fillRectangle(pos, width, height, item)`
+    * Le `col` signifie le numéro de colonne où sera l'item. La 1ère colonne sera le numéro 1.
+    * Le `row` signifie le numéro de ligne où sera l'item. La 1ère sera le numéro 1.
+    * Le `pos` signifie la position de l'item dans l'inventaire. La 1ère case est la position 0, la dernière de la première ligne est la 8 et la 1ère case de la deuxième ligne est le 9.
+    * Le width est la largeur du rectangle
+    * Le height est la hauteur du rectangle
+* Pour récupérer le tick actuel (Le nombre de tick depuis que l'inventaire est ouvert): `Integer.parseInt(inv.get(Inventory.TICK).toString());`
+* Pour sauvegarder une donnée dans l'inventaire: `inv.save(key, obj)`
+* Pour récupérer une donnée de l'inventaire: `inv.get(key)`
