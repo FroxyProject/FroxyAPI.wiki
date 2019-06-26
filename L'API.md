@@ -82,6 +82,9 @@ La gestion des inventaires est un peu spéciale. En effet, une interface spécia
     5. La méthode `update(Inventory)` correspond à la mise à jour de l'inventaire. Cette méthode est automatiquement appelée tous les ticks.
 2. Une fois fait, enregistrer cet inventaire dans une variable ([Exemple](https://gist.github.com/0ddlyoko/48b71c087999daca09438eb9780aedb7))
 3. Pour qu'un joueur puisse ouvrir cet inventaire, appelez la méthode `Froxy.openInventory(InventoryProvider, Player);` (Dans cet [Exemple](https://gist.github.com/0ddlyoko/84965b1e3a9799c1ae49ca9f98391547), l'inventaire est ouvert une fois que le joueur entre la commande _/test_ ou _/tests_)
+4. Pour fermer l'inventaire d'un joueur: `player.closeInventory()` ou `Froxy.closeInventory(player)`
+5. Pour vérifier si un joueur a un inventaire d'ouvert: `Froxy.hasInventoryOpened(player)`
+6. Pour récupérer l'inventaire du joueur: `Froxy.getInventory(player)` (utile pour vérifier si un joueur ferme son inventaire)
 
 ## La classe **Inventory**
 La méthode `Froxy.openInventory(InventoryProvider, Player)` retourne un objet de type `Inventory`. **Il est conseillé de ne pas l'utiliser, sauf dans _certains_ cas.**
