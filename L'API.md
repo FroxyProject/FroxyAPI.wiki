@@ -1,15 +1,17 @@
 Dans cette page, un tutoriel sur tous les éléments fournis par l'API sera montré.
 
 * Date de début du projet: samedi 27 avril 2019
-* Nombre de modules gérés par l'API: 2
+* Nombre de modules gérés par l'API: 3
 * Liste des modules gérés par l'API:
     * [Langue](#Langue)
     * [Commande](#Commande)
+    * [Inventaire](#Inventaire)
 
 Sommaire:
 * [Initialisation](#Initialisation)
 * [Langue](#Langue)
 * [Commande](#Commande)
+* [Inventaire](#Inventaire)
 
 # Initialisation
 Avant de parler des modules, nous allons voir comment créer et configurer un projet utilisant cette API.  
@@ -65,3 +67,18 @@ Une manière plus simple de créer et d'utiliser les commandes par rapport à Sp
     5. La méthode `execute(String, Player, String[])` correspond à l'execution de la commande. Le 1er argument est la commande entrée, le 2ème est le joueur et le 3eme correspond aux arguments entrés. Dans l'exemple, si on entre _/hello_ ou _/hi_, la commande nous affiche _world_.
 2. Seul les commandes entrées par les joueurs fonctionnent. Pour executer une commande via un command block ou depuis la console, il faudra passer par Spigot.
 3. Pour enregistrer la commande, il faut appeler la méthode `Froxy.registerCommand(Command)` ([Exemple](https://gist.github.com/0ddlyoko/73705b0ff774a65e925d77e42bbb671c))
+
+# Inventaire
+* Depuis: 1.0
+
+Une manière plus simple de créer et d'utiliser les inventaires par rapport à Spigot.
+La gestion des inventaires est un peu spéciale. En effet, une interface spéciale est requise pour la création et la modification d'un inventaire
+
+1. Votre classe d'inventaire devra implémenter l'interface "InventoryProvider".
+    1. ([Exemple](https://gist.github.com/0ddlyoko/0f4c43d81a1bbf7347164b278bee7f75))
+    2. La méthode `title(Inventory)` doit retourner le titre de l'inventaire. Ici, "Home ~ 0ddlyoko" si le joueur 0ddlyoko ouvre l'inventaire.
+    3. La méthode `rows(Inventory)` doit retourner le nombre de ligne de l'inventaire. Ici, 6.
+    4. La méthode `init(Inventory)` correspond à l'initialisation de l'inventaire. Cette méthode servira à initialiser les items dans le but d'avoir un inventaire de base.
+    5. La méthode `update(Inventory)` correspond à la mise à jour de l'inventaire. Cette méthode est automatiquement appelée tous les ticks.
+2. Une fois fait, enregistrer cet inventaire dans une variable ([Exemple](https://gist.github.com/0ddlyoko/48b71c087999daca09438eb9780aedb7))
+3. Pour ouvrir cet inventaire à un joueur, appelez la méthode `Froxy.openInventory(testInventory, player);` (Dans cet [Exemple](https://gist.github.com/0ddlyoko/84965b1e3a9799c1ae49ca9f98391547), l'inventaire est ouvert une fois que le joueur entre la commande _/test_ ou _/tests_)
