@@ -83,7 +83,7 @@ La gestion des inventaires est un peu spéciale. En effet, une interface spécia
 2. Une fois fait, enregistrer cet inventaire dans une variable ([Exemple](https://gist.github.com/0ddlyoko/48b71c087999daca09438eb9780aedb7))
 3. Pour qu'un joueur puisse ouvrir cet inventaire, appelez la méthode `Froxy.openInventory(InventoryProvider, Player);` (Dans cet [Exemple](https://gist.github.com/0ddlyoko/84965b1e3a9799c1ae49ca9f98391547), l'inventaire est ouvert une fois que le joueur entre la commande _/test_ ou _/tests_)
 
-## La classe **Inventaire**
+## La classe **Inventory**
 La méthode `Froxy.openInventory(InventoryProvider, Player)` retourne un objet de type `Inventory`. **Il est conseillé de ne pas l'utiliser, sauf dans _certains_ cas.**
 
 Il est conseillé d'utiliser cette classe dans la classe implémentant l'`InventoryProvider`:
