@@ -98,13 +98,13 @@ Il est conseillé d'utiliser cette classe dans la classe implémentant l'`Invent
     * Le `row` signifie le numéro de ligne où sera l'item. La 1ère sera le numéro 1.
     * Le `pos` signifie la position de l'item dans l'inventaire. La 1ère case est la position 0, la dernière de la première ligne est la 8 et la 1ère case de la deuxième ligne est le 9.
 * Pour remplir l'inventaire: `inv.fill(item)`
-* Pour créer un rectangle: `inv.rectangle(row, col, width, height, item)` ou `inv.rectangle(pos, width, height, item)`
+* Pour créer un rectangle: `inv.rectangle(col, row, width, height, item)` ou `inv.rectangle(pos, width, height, item)`
     * Le `col` signifie le numéro de colonne où sera l'item. La 1ère colonne sera le numéro 1.
     * Le `row` signifie le numéro de ligne où sera l'item. La 1ère sera le numéro 1.
     * Le `pos` signifie la position de l'item dans l'inventaire. La 1ère case est la position 0, la dernière de la première ligne est la 8 et la 1ère case de la deuxième ligne est le 9.
     * Le `width` est la largeur du rectangle
     * Le `height` est la hauteur du rectangle
-* Pour créer un rectangle et remplir l'intérieur: `inv.fillRectangle(row, col, width, height, item)` ou `inv.fillRectangle(pos, width, height, item)`
+* Pour créer un rectangle et remplir l'intérieur: `inv.fillRectangle(col, row, width, height, item)` ou `inv.fillRectangle(pos, width, height, item)`
     * Le `col` signifie le numéro de colonne où sera l'item. La 1ère colonne sera le numéro 1.
     * Le `row` signifie le numéro de ligne où sera l'item. La 1ère sera le numéro 1.
     * Le `pos` signifie la position de l'item dans l'inventaire. La 1ère case est la position 0, la dernière de la première ligne est la 8 et la 1ère case de la deuxième ligne est le 9.
